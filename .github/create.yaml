@@ -1,0 +1,21 @@
+name: ec2-creation
+on: [push] 
+jobs: 
+  terraform:
+    runs-on: ubuntu-latest #linus os.we can have windows or mac
+    steps: #stages
+    - name: checkout the code
+      uses: actions/checkout@v5
+
+    - name: setuo terraform
+      uses: hashicorp/setup terraform@v3
+    - name: run init
+      run: terraform init
+    - name: configure aws credentails
+      uses: aws-action/configure-aws-credentails@v4
+      with:
+        aws-accesskey-key-id: ${{ secrets.AWS_ACCESS_KEY-ID}}
+        aws_secret-access-key: ${{ secrets.AWS_SECRET-AWS_ACCESS_KEY }}
+        aws_region: us-east-1
+    - name: run plan
+      run: terraform plan
